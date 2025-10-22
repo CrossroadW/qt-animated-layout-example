@@ -37,7 +37,23 @@ protected:
             animated_layout->setRandomTargetPositions();
         }
     }
+    void initializeGL() override
+    {
+        glEnable(GL_BLEND);
+        glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);  // 开启透明混合模式
+        glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // 设置背景颜色
+    }
 
+    void paintGL() override
+    {
+        glClear(GL_COLOR_BUFFER_BIT); // 每帧都清空屏幕
+        // 渲染自定义内容
+    }
+
+    void resizeGL(int w, int h) override
+    {
+        glViewport(0, 0, w, h);  // 设置OpenGL视口
+    }
 private:
     AnimatedLayout* animated_layout;
 };

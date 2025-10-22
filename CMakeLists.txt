@@ -40,4 +40,4 @@ file(
 )
 
 add_executable(app ${sources})
-target_link_libraries(app Eigen3::Eigen Qt5::Widgets)
+target_link_libraries(app Eigen3::Eigen Qt5::Widgets GL)
